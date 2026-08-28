@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md. Shihab Hossen — CSE Student &amp; Aspiring Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A101E;
+    --panel:#111B2E;
+    --panel-2:#16223A;
+    --line:#22314D;
+    --text:#E7ECF6;
+    --muted:#8592AC;
+    --cyan:#4FD1C5;
+    --amber:#F5A623;
+    --amber-dim:#8a6a2c;
+    --radius:2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--amber);color:var(--ink);}
+
+  /* background circuit texture */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.08;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;position:relative;z-index:1;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(10,16,30,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--cyan);letter-spacing:0.02em;}
+  .logo span{color:var(--muted);}
+  nav ul{display:flex;gap:28px;list-style:none;}
+  nav ul li a{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--muted);
+    transition:color .2s;
+  }
+  nav ul li a:hover{color:var(--amber);}
+  .nav-toggle{display:none;}
+
+  /* HERO */
+  header.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:64px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:40px;
+    align-items:center;
+    width:100%;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--amber);
+    font-size:13px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{
+    content:"";width:8px;height:8px;border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 0 4px rgba(245,166,35,0.15);
+  }
+  .hero h1{
+    font-size:clamp(2.4rem,5vw,3.6rem);
+    line-height:1.05;
+    margin-bottom:14px;
+  }
+  .hero h1 .last{color:var(--cyan);}
+  .hero .role{
+    font-size:1.15rem;
+    color:var(--muted);
+    margin-bottom:26px;
+    max-width:46ch;
+  }
+  .hero .role strong{color:var(--text);font-weight:500;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;}
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    padding:12px 22px;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    transition:all .2s ease;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn.primary{
+    background:var(--amber);
+    color:var(--ink);
+    border-color:var(--amber);
+    font-weight:600;
+  }
+  .btn.primary:hover{background:#ffb84d;border-color:#ffb84d;}
+  .btn.ghost{color:var(--text);}
+  .btn.ghost:hover{border-color:var(--cyan);color:var(--cyan);}
+  .quick-meta{
+    display:flex;gap:28px;flex-wrap:wrap;
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);
+  }
+  .quick-meta span{display:flex;align-items:center;gap:6px;}
+  .quick-meta b{color:var(--text);font-weight:500;}
+
+  /* hero graph visual */
+  .graph-box{
+    position:relative;
+    aspect-ratio:1/1;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .graph-box::after{
+    content:"shortest_path.exe";
+    position:absolute;top:10px;left:14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;color:var(--muted);
+    letter-spacing:0.06em;
+  }
+  .graph-box svg{width:100%;height:100%;display:block;}
+  .node-dot{fill:var(--panel-2);stroke:var(--line);stroke-width:2;}
+  .node-dot.active{stroke:var(--amber);fill:#1c2842;}
+  .edge{stroke:var(--line);stroke-width:1.5;}
+  .edge.path{stroke:var(--amber);stroke-width:2.5;stroke-dasharray:6 5;animation:dash 1.4s linear infinite;}
+  @keyframes dash{to{stroke-dashoffset:-22;}}
+  .node-label{font-family:'JetBrains Mono',monospace;font-size:9px;fill:var(--muted);}
+  .traveler{fill:var(--cyan);filter:drop-shadow(0 0 6px var(--cyan));}
+
+  section{padding:110px 0;position:relative;}
+  .section-head{margin-bottom:52px;max-width:60ch;}
+  .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--amber);
+    letter-spacing:0.1em;text-transform:uppercase;
+    margin-bottom:10px;display:block;
+  }
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.2rem);}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.3fr 0.7fr;gap:48px;}
+  .about-grid p{color:var(--muted);font-size:1.02rem;margin-bottom:16px;}
+  .about-grid p strong{color:var(--text);font-weight:500;}
+  .facts{
+    border-left:1px solid var(--line);
+    padding-left:24px;
+    display:flex;flex-direction:column;gap:18px;
+  }
+  .fact dt{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;}
+  .fact dd{font-size:14px;}
+
+  /* SKILLS */
+  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+  .skill-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:22px 22px 18px;
+  }
+  .skill-card h3{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--cyan);
+    text-transform:uppercase;letter-spacing:0.08em;
+    margin-bottom:14px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .skill-card h3::before{content:"";width:6px;height:6px;background:var(--cyan);border-radius:1px;transform:rotate(45deg);}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    padding:6px 10px;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:3px;
+    color:var(--text);
+  }
+
+  /* PROJECT */
+  .project-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    overflow:hidden;
+  }
+  .project-copy{padding:40px;}
+  .project-copy .ptag{font-family:'JetBrains Mono',monospace;color:var(--amber);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .project-copy h3{font-size:1.5rem;margin:10px 0 14px;}
+  .project-copy p{color:var(--muted);margin-bottom:20px;}
+  .tech-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .project-visual{
+    background:var(--panel-2);
+    border-left:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;
+  }
+  .project-visual svg{width:100%;height:auto;}
+
+  /* coursework + interests */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .info-card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:26px;}
+  .info-card h3{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px;}
+  .node-list{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .node-list li{display:flex;gap:10px;font-size:14px;color:var(--muted);align-items:flex-start;}
+  .node-list li::before{
+    content:"";
+    margin-top:6px;
+    min-width:6px;height:6px;
+    border-radius:50%;
+    background:var(--amber);
+  }
+  .node-list li strong{color:var(--text);font-weight:500;}
+
+  /* EDUCATION TIMELINE */
+  .timeline{position:relative;padding-left:32px;}
+  .timeline::before{
+    content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;
+    background:linear-gradient(var(--cyan),var(--line));
+  }
+  .tl-item{position:relative;padding-bottom:36px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";position:absolute;left:-32px;top:4px;
+    width:11px;height:11px;border-radius:50%;
+    background:var(--ink);border:2px solid var(--cyan);
+  }
+  .tl-item .when{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--amber);}
+  .tl-item h3{font-size:1.1rem;margin:6px 0 4px;}
+  .tl-item .where{color:var(--muted);font-size:14px;}
+
+  /* strengths + languages */
+  .strengths-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+  .lang-row{display:flex;align-items:center;gap:16px;margin-bottom:16px;}
+  .lang-row .lname{font-family:'JetBrains Mono',monospace;font-size:13px;width:110px;}
+  .lang-bar{flex:1;height:6px;background:var(--panel-2);border-radius:3px;overflow:hidden;}
+  .lang-bar i{display:block;height:100%;background:var(--cyan);border-radius:3px;}
+  .lang-row .lvl{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);width:90px;text-align:right;}
+
+  /* CONTACT / FOOTER */
+  footer{
+    padding:100px 0 40px;
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  footer .tag{margin:0 auto 14px;}
+  footer h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:18px;}
+  footer p{color:var(--muted);max-width:50ch;margin:0 auto 32px;}
+  .contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:60px;}
+  .foot-bottom{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+
+  @media (max-width:860px){
+    nav ul{display:none;}
+    .hero-grid{grid-template-columns:1fr;}
+    .graph-box{order:-1;max-width:420px;margin:0 auto 20px;}
+    .about-grid{grid-template-columns:1fr;}
+    .facts{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:20px;}
+    .project-card{grid-template-columns:1fr;}
+    .project-visual{border-left:none;border-top:1px solid var(--line);}
+    .two-col{grid-template-columns:1fr;}
+    .strengths-grid{grid-template-columns:1fr;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">shihab<span>@</span>portfolio<span>:~$</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#project">Project</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Dhaka, Bangladesh · Open to opportunities</div>
+      <h1>Md. Shihab <span class="last">Hossen</span></h1>
+      <p class="role">CSE student at Northern University Bangladesh, mapping a path from <strong>data structures &amp; algorithms</strong> into <strong>software engineering, AI/ML and cybersecurity</strong> — one project at a time.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="mailto:shihabhossen0023@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://github.com/shi-1hub" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/md-shihab-hossen-aa48623aa" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <div class="quick-meta">
+        <span>Status: <b>5th semester, BSc CSE</b></span>
+        <span>Focus: <b>DS/Algo · AI/ML · Security</b></span>
+        <span>Languages: <b>BN · EN · HI · ES</b></span>
+      </div>
+    </div>
+
+    <div class="graph-box">
+      <svg viewBox="0 0 400 400" id="heroGraph">
+        <!-- edges (non-path) -->
+        <g id="edges-plain"></g>
+        <!-- path edges -->
+        <g id="edges-path"></g>
+        <!-- nodes -->
+        <g id="nodes"></g>
+        <!-- traveling dot -->
+        <circle class="traveler" r="5">
+          <animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto" id="motion">
+            <mpath href="#pathLine"/>
+          </animateMotion>
+        </circle>
+        <path id="pathLine" d="" fill="none" stroke="none"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <span class="tag">01 · About</span>
+      <h2>Learning by building real systems</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a <strong>Computer Science &amp; Engineering student</strong> at Northern University Bangladesh, working from a strong foundation in <strong>C, C++, Python, data structures and algorithms</strong>. My approach to learning is project-based — I'd rather implement a shortest-path algorithm than just read about it.</p>
+        <p>I'm currently expanding into <strong>data science, machine learning fundamentals, UI/UX and cybersecurity</strong> (network security, IAM and GRC concepts), aiming to become a well-rounded technology professional who can move comfortably between building software and securing it.</p>
+        <p>Outside of coursework, I spend time on technical documentation, presentation and independent research — skills I'm sharpening alongside the core engineering work.</p>
+      </div>
+      <dl class="facts">
+        <div class="fact"><dt>Based in</dt><dd>Dhaka, Bangladesh (from Brahmanbaria, Chittagong)</dd></div>
+        <div class="fact"><dt>Education</dt><dd>BSc CSE, Northern University Bangladesh — current, 5th semester</dd></div>
+        <div class="fact"><dt>Career interests</dt><dd>Software Engineering, Data Science, AI/ML, Cybersecurity, UI/UX</dd></div>
+        <div class="fact"><dt>Contact</dt><dd>shihabhossen0023@gmail.com<br>+880 1910‑788548</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <span class="tag">02 · Skills</span>
+      <h2>Technical toolkit</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-card">
+        <h3>Programming</h3>
+        <div class="chip-row">
+          <span class="chip">C</span><span class="chip">C++</span><span class="chip">Python</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Core CS</h3>
+        <div class="chip-row">
+          <span class="chip">Data Structures</span><span class="chip">Algorithms</span><span class="chip">Problem Solving</span><span class="chip">File Handling</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Data &amp; AI</h3>
+        <div class="chip-row">
+          <span class="chip">Data Science</span><span class="chip">ML Fundamentals</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Cybersecurity</h3>
+        <div class="chip-row">
+          <span class="chip">Security Fundamentals</span><span class="chip">Network Security</span><span class="chip">IAM</span><span class="chip">GRC</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Tools &amp; Design</h3>
+        <div class="chip-row">
+          <span class="chip">GitHub</span><span class="chip">Figma / UI-UX</span><span class="chip">Excel</span><span class="chip">Word</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Other</h3>
+        <div class="chip-row">
+          <span class="chip">PSpice</span><span class="chip">Logisim</span><span class="chip">Code::Blocks</span><span class="chip">Documentation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="project">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <span class="tag">03 · Featured Project</span>
+      <h2>Selected work</h2>
+    </div>
+    <div class="project-card">
+      <div class="project-copy">
+        <span class="ptag">C · Graphs · Dijkstra's Algorithm</span>
+        <h3>Graph-Based Route Navigation System</h3>
+        <p>A console-based route-finding tool that represents cities and roads as a weighted graph, then applies shortest-path concepts to identify the most efficient route between two points — the same node-and-edge thinking used in mapping and network-routing software.</p>
+        <div class="tech-row">
+          <span class="chip">C</span><span class="chip">Graph Theory</span><span class="chip">Dijkstra's Algorithm</span><span class="chip">Shortest Path</span>
+        </div>
+      </div>
+      <div class="project-visual">
+        <svg viewBox="0 0 300 260">
+          <g stroke="#22314D" stroke-width="1.5">
+            <line x1="40" y1="200" x2="110" y2="120"/>
+            <line x1="110" y1="120" x2="190" y2="150"/>
+            <line x1="190" y1="150" x2="260" y2="70"/>
+            <line x1="40" y1="200" x2="150" y2="230"/>
+            <line x1="150" y1="230" x2="260" y2="70"/>
+            <line x1="110" y1="120" x2="200" y2="40"/>
+            <line x1="200" y1="40" x2="260" y2="70"/>
+          </g>
+          <g stroke="#F5A623" stroke-width="2.5" stroke-dasharray="6 5">
+            <line x1="40" y1="200" x2="110" y2="120"/>
+            <line x1="110" y1="120" x2="190" y2="150"/>
+            <line x1="190" y1="150" x2="260" y2="70"/>
+          </g>
+          <g>
+            <circle cx="40" cy="200" r="9" fill="#1c2842" stroke="#F5A623" stroke-width="2"/>
+            <circle cx="110" cy="120" r="9" fill="#1c2842" stroke="#F5A623" stroke-width="2"/>
+            <circle cx="190" cy="150" r="9" fill="#1c2842" stroke="#F5A623" stroke-width="2"/>
+            <circle cx="260" cy="70" r="9" fill="#1c2842" stroke="#F5A623" stroke-width="2"/>
+            <circle cx="150" cy="230" r="7" fill="#16223A" stroke="#22314D" stroke-width="2"/>
+            <circle cx="200" cy="40" r="7" fill="#16223A" stroke="#22314D" stroke-width="2"/>
+          </g>
+          <text x="24" y="222" font-family="JetBrains Mono, monospace" font-size="9" fill="#8592AC">A</text>
+          <text x="252" y="60" font-family="JetBrains Mono, monospace" font-size="9" fill="#8592AC">B</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <span class="tag">04 · Beyond the classroom</span>
+      <h2>Coursework &amp; strengths</h2>
+    </div>
+    <div class="two-col" style="margin-bottom:20px;">
+      <div class="info-card">
+        <h3>Relevant Coursework</h3>
+        <ul class="node-list">
+          <li><strong>Data Structures in C</strong> — core data structures &amp; implementation</li>
+          <li><strong>C++ Algorithm Design</strong> — algorithmic problem solving</li>
+          <li><strong>Software Development</strong> — applied programming practice</li>
+          <li><strong>Electronic Engineering Lab</strong> — circuit simulation, oscilloscopes, function generators, diode circuits</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Career Interests</h3>
+        <div class="chip-row">
+          <span class="chip">Software Engineering</span>
+          <span class="chip">Data Science</span>
+          <span class="chip">AI/ML Engineering</span>
+          <span class="chip">Cybersecurity</span>
+          <span class="chip">UI/UX Engineering</span>
+        </div>
+        <h3 style="margin-top:24px;">Soft Skills</h3>
+        <div class="chip-row">
+          <span class="chip">Communication</span>
+          <span class="chip">Leadership</span>
+          <span class="chip">Critical Thinking</span>
+          <span class="chip">Adaptability</span>
+          <span class="chip">Time Management</span>
+        </div>
+      </div>
+    </div>
+    <div class="strengths-grid">
+      <div class="info-card" style="grid-column:1/-1;">
+        <h3>Professional Strengths</h3>
+        <ul class="node-list" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <li>Analytical problem solving and structured thinking</li>
+          <li>Fast learner with strong interest in emerging technologies</li>
+          <li>Project-based learning and practical implementation</li>
+          <li>Technical documentation, presentation and communication</li>
+          <li>Works independently and continuously improves</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <span class="tag">05 · Education</span>
+      <h2>Academic path</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="when">Current — 5th semester</div>
+        <h3>BSc in Computer Science &amp; Engineering</h3>
+        <div class="where">Northern University Bangladesh</div>
+      </div>
+      <div class="tl-item">
+        <div class="when">2022 · GPA 5.00/5.00</div>
+        <h3>Higher Secondary Certificate (HSC) — Science</h3>
+        <div class="where">Narsingdi Model College</div>
+      </div>
+      <div class="tl-item">
+        <div class="when">2020 · GPA 4.44/5.00</div>
+        <h3>Secondary School Certificate (SSC) — Science</h3>
+        <div class="where">Madhabdi SP Institution</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="languages">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <span class="tag">06 · Languages</span>
+      <h2>Communication</h2>
+    </div>
+    <div style="max-width:500px;">
+      <div class="lang-row"><span class="lname">Bangla</span><div class="lang-bar"><i style="width:100%;"></i></div><span class="lvl">Fluent</span></div>
+      <div class="lang-row"><span class="lname">English</span><div class="lang-bar"><i style="width:100%;"></i></div><span class="lvl">Fluent</span></div>
+      <div class="lang-row"><span class="lname">Hindi</span><div class="lang-bar"><i style="width:65%;"></i></div><span class="lvl">Conversational</span></div>
+      <div class="lang-row"><span class="lname">Spanish</span><div class="lang-bar"><i style="width:30%;"></i></div><span class="lvl">Basic</span></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <span class="tag">07 · Contact</span>
+    <h2>Let's connect the nodes.</h2>
+    <p>Open to internships, junior software engineering roles, and collaborative projects in AI/ML or cybersecurity. Reach out — I reply quickly.</p>
+    <div class="contact-links">
+      <a class="btn primary" href="mailto:shihabhossen0023@gmail.com">shihabhossen0023@gmail.com</a>
+      <a class="btn ghost" href="tel:+8801910788548">+880 1910‑788548</a>
+      <a class="btn ghost" href="https://github.com/shi-1hub" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/md-shihab-hossen-aa48623aa" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Md. Shihab Hossen</span>
+      <span>Dhaka, Bangladesh</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Build the hero graph programmatically
+  (function(){
+    const nodes = [
+      {id:0, x:60,  y:320, active:false, label:"n0"},
+      {id:1, x:140, y:230, active:true,  label:"n1"},
+      {id:2, x:110, y:120, active:false, label:"n2"},
+      {id:3, x:220, y:280, active:true,  label:"n3"},
+      {id:4, x:250, y:170, active:true,  label:"n4"},
+      {id:5, x:200, y:70,  active:false, label:"n5"},
+      {id:6, x:330, y:100, active:true,  label:"n6"},
+      {id:7, x:330, y:220, active:false, label:"n7"},
+    ];
+    const edgesPlain = [[0,2],[2,5],[5,6],[3,7],[7,6],[1,2],[4,7]];
+    const edgesPath  = [[0,1],[1,3],[3,4],[4,6]];
+
+    const edgesPlainG = document.getElementById('edges-plain');
+    const edgesPathG  = document.getElementById('edges-path');
+    const nodesG      = document.getElementById('nodes');
+    const ns = "http://www.w3.org/2000/svg";
+
+    function coord(id){ return nodes.find(n=>n.id===id); }
+
+    edgesPlain.forEach(([a,b])=>{
+      const A=coord(a), B=coord(b);
+      const line = document.createElementNS(ns,'line');
+      line.setAttribute('x1',A.x); line.setAttribute('y1',A.y);
+      line.setAttribute('x2',B.x); line.setAttribute('y2',B.y);
+      line.setAttribute('class','edge');
+      edgesPlainG.appendChild(line);
+    });
+
+    let pathD = "";
+    edgesPath.forEach(([a,b],i)=>{
+      const A=coord(a), B=coord(b);
+      const line = document.createElementNS(ns,'line');
+      line.setAttribute('x1',A.x); line.setAttribute('y1',A.y);
+      line.setAttribute('x2',B.x); line.setAttribute('y2',B.y);
+      line.setAttribute('class','edge path');
+      edgesPathG.appendChild(line);
+      pathD += (i===0 ? `M ${A.x} ${A.y} ` : "") + `L ${B.x} ${B.y} `;
+    });
+    document.getElementById('pathLine').setAttribute('d', pathD.trim());
+
+    nodes.forEach(n=>{
+      const c = document.createElementNS(ns,'circle');
+      c.setAttribute('cx',n.x); c.setAttribute('cy',n.y);
+      c.setAttribute('r', n.active ? 8 : 6);
+      c.setAttribute('class','node-dot'+(n.active?' active':''));
+      nodesG.appendChild(c);
+    });
+  })();
+
+  // scroll reveal
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
